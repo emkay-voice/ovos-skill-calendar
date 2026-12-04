@@ -1,0 +1,22 @@
+{
+  "skill_id": "ovos-skill-calendar.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-calendar",
+  "package_name": "ovos-skill-calendar",
+  "pip_spec": "ovos-skill-calendar",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Kalender",
+  "description": "Dein Kalender und der der Familie per Stimme: was machen wir heute, einen Termin eintragen, wann ist er, absagen. Eine Antwort aus all deinen Kalendern.",
+  "examples": [
+    "Was machen wir heute?",
+    "Was machen wir am Wochenende?",
+    "Trag Zahnarzt am Dienstag um 10 in den Kalender ein",
+    "Wann ist Fußball?",
+    "Sag den Zahnarzt ab"
+  ],
+  "tags": [
+    "calendar",
+    "productivity",
+    "emkay"
+  ]
+}

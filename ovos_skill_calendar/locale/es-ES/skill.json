@@ -1,0 +1,22 @@
+{
+  "skill_id": "ovos-skill-calendar.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-calendar",
+  "package_name": "ovos-skill-calendar",
+  "pip_spec": "ovos-skill-calendar",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Calendario",
+  "description": "Tu calendario y el de la familia con la voz: qué hacemos hoy, apuntar una cita, cuándo es, cancelarla. Una respuesta de todos tus calendarios.",
+  "examples": [
+    "¿Qué hacemos hoy?",
+    "¿Qué hacemos este fin de semana?",
+    "Pon el dentista en el calendario el martes a las 10",
+    "¿Cuándo es el fútbol?",
+    "Cancela el dentista"
+  ],
+  "tags": [
+    "calendar",
+    "productivity",
+    "emkay"
+  ]
+}

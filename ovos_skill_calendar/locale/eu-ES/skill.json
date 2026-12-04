@@ -1,0 +1,22 @@
+{
+  "skill_id": "ovos-skill-calendar.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-calendar",
+  "package_name": "ovos-skill-calendar",
+  "pip_spec": "ovos-skill-calendar",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Egutegia",
+  "description": "Zure egutegia eta familiarena ahotsez: zer egingo dugu gaur, hitzordu bat jarri, noiz da, ezeztatu. Erantzun bakarra zure egutegi guztietatik.",
+  "examples": [
+    "Zer egingo dugu gaur?",
+    "Zer egingo dugu asteburuan?",
+    "Jarri dentista egutegian asteartean 10etan",
+    "Noiz da futbola?",
+    "Ezeztatu dentista"
+  ],
+  "tags": [
+    "calendar",
+    "productivity",
+    "emkay"
+  ]
+}

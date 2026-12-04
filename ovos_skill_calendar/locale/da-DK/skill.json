@@ -1,0 +1,22 @@
+{
+  "skill_id": "ovos-skill-calendar.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-calendar",
+  "package_name": "ovos-skill-calendar",
+  "pip_spec": "ovos-skill-calendar",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Kalender",
+  "description": "Din kalender og familiens med stemmen: hvad skal vi i dag, sæt en aftale i, hvornår er det, aflys det. Ét svar fra alle dine kalendere.",
+  "examples": [
+    "Hvad skal vi i dag?",
+    "Hvad skal vi i weekenden?",
+    "Sæt tandlæge i kalenderen på tirsdag klokken 10",
+    "Hvornår er fodbold?",
+    "Aflys tandlæge"
+  ],
+  "tags": [
+    "calendar",
+    "productivity",
+    "emkay"
+  ]
+}

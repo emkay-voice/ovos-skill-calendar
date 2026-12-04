@@ -1,0 +1,22 @@
+{
+  "skill_id": "ovos-skill-calendar.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-calendar",
+  "package_name": "ovos-skill-calendar",
+  "pip_spec": "ovos-skill-calendar",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Agenda",
+  "description": "Jouw agenda en die van het gezin met je stem: wat doen we vandaag, een afspraak inzetten, wanneer is het, afzeggen. Eén antwoord uit al je agenda's.",
+  "examples": [
+    "Wat doen we vandaag?",
+    "Wat doen we dit weekend?",
+    "Zet tandarts in de agenda op dinsdag om 10 uur",
+    "Wanneer is voetbal?",
+    "Zeg de tandarts af"
+  ],
+  "tags": [
+    "calendar",
+    "productivity",
+    "emkay"
+  ]
+}

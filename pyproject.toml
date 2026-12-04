@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ovos-skill-calendar"
+version = "0.1.0a1"
+description = "The calendar by voice: what are we doing today or this weekend, put an appointment in, when is it, cancel it - one answer from yours, the family's and any calendar address"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "emkay-voice"}]
+maintainers = [{name = "Andreas Lorensen"}]
+requires-python = ">=3.10"
+keywords = ["ovos", "openvoiceos", "skill", "voice", "assistant", "calendar", "agenda", "appointments", "family", "emkay"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: Apache Software License",
+    "Intended Audience :: End Users/Desktop",
+    "Programming Language :: Python :: 3",
+    "Topic :: Home Automation",
+]
+# the calendars themselves: ovos-PHAL-plugin-calendar, here or lent by the house
+dependencies = [
+    "ovos-workshop>=0.0.15,<10.0.0",
+    "ovos-date-parser",
+]
+
+[project.optional-dependencies]
+test = ["pytest", "ovos-bus-client"]
+
+[project.urls]
+Homepage = "https://github.com/emkay-voice/ovos-skill-calendar"
+Issues = "https://github.com/emkay-voice/ovos-skill-calendar/issues"
+Contract = "https://github.com/emkay-voice/ovos-PHAL-plugin-calendar/blob/main/SPEC.md"
+Emkay = "https://github.com/emkay-voice/emkay"
+
+[project.entry-points."opm.skill"]
+"ovos-skill-calendar.emkay-voice" = "ovos_skill_calendar:CalendarSkill"
+
+[tool.setuptools]
+packages = ["ovos_skill_calendar"]
+
+[tool.setuptools.package-data]
+ovos_skill_calendar = ["locale/**/*"]
+
+[tool.pytest.ini_options]
+addopts = "--import-mode=importlib"
+testpaths = ["tests"]

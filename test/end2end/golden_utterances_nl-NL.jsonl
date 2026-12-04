@@ -1,0 +1,5 @@
+{"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "wat doen we vandaag", "lang": "nl-NL", "intent_label": "agenda.intent"}
+{"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "wat staat er morgen in de agenda", "lang": "nl-NL", "intent_label": "agenda.intent"}
+{"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "zet tandarts in de agenda op dinsdag om 10 uur", "lang": "nl-NL", "intent_label": "add.intent"}
+{"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "wanneer is voetbal", "lang": "nl-NL", "intent_label": "next.intent"}
+{"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "zeg tandarts af", "lang": "nl-NL", "intent_label": "remove.intent"}

@@ -1,0 +1,5 @@
+{"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "hvad skal vi i dag", "lang": "da-DK", "intent_label": "agenda.intent"}
+{"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "hvad står der i kalenderen i morgen", "lang": "da-DK", "intent_label": "agenda.intent"}
+{"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "sæt tandlæge i kalenderen på tirsdag klokken 10", "lang": "da-DK", "intent_label": "add.intent"}
+{"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "hvornår er fodbold", "lang": "da-DK", "intent_label": "next.intent"}
+{"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "aflys tandlæge", "lang": "da-DK", "intent_label": "remove.intent"}

@@ -1,0 +1,22 @@
+{
+  "skill_id": "ovos-skill-calendar.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-calendar",
+  "package_name": "ovos-skill-calendar",
+  "pip_spec": "ovos-skill-calendar",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Calendar",
+  "description": "Your calendar and the family's by voice: what are we doing today, put an appointment in, when is it, cancel it. One answer from all your calendars.",
+  "examples": [
+    "What are we doing today?",
+    "What are we doing this weekend?",
+    "Put the dentist in the calendar on Tuesday at 10",
+    "When is football?",
+    "Cancel the dentist"
+  ],
+  "tags": [
+    "calendar",
+    "productivity",
+    "emkay"
+  ]
+}

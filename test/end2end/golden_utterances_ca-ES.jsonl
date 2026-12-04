@@ -1,0 +1,5 @@
+{"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "què fem avui", "lang": "ca-ES", "intent_label": "agenda.intent"}
+{"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "què tinc demà al calendari", "lang": "ca-ES", "intent_label": "agenda.intent"}
+{"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "posa dentista al calendari dimarts a les 10", "lang": "ca-ES", "intent_label": "add.intent"}
+{"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "quan és el futbol", "lang": "ca-ES", "intent_label": "next.intent"}
+{"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "cancel·la el dentista", "lang": "ca-ES", "intent_label": "remove.intent"}

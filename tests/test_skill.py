@@ -1,0 +1,142 @@
+"""Checks that run without OpenVoiceOS running: `pytest`.
+
+The skill talks to ovos-PHAL-plugin-calendar; here both are on one fake bus,
+at a fixed "now" (Friday 4 December 2026, 19:00 in Copenhagen).
+"""
+import json
+import sys
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import pytest
+from ovos_bus_client.message import Message
+from ovos_utils.fakebus import FakeBus
+
+ROOT = Path(__file__).parent.parent
+PACKAGE = ROOT / "ovos_skill_calendar"
+sys.path.insert(0, str(ROOT))
+import ovos_skill_calendar as pkg  # noqa: E402
+from ovos_skill_calendar.when import best_match, moment_said, span_said  # noqa: E402
+
+SKILL_ID = "ovos-skill-calendar.emkay-voice"
+LANGS = sorted(p.name for p in (PACKAGE / "locale").iterdir() if p.is_dir())
+CPH = ZoneInfo("Europe/Copenhagen")
+NOW = datetime(2026, 12, 4, 19, 0, tzinfo=CPH)
+
+
+# ---- when -----------------------------------------------------------------------------
+
+@pytest.mark.parametrize("said,lang,days", [
+    ("what are we doing today", "en-US", ("2026-12-04", "2026-12-05")),
+    ("what are we doing this weekend", "en-US", ("2026-12-05", "2026-12-07")),
+    ("hvad skal vi i morgen", "da-DK", ("2026-12-05", "2026-12-06")),
+    ("hvad skal vi i næste uge", "da-DK", ("2026-12-07", "2026-12-14")),
+    ("was machen wir am wochenende", "de-DE", ("2026-12-05", "2026-12-07")),
+])
+def test_the_days_asked_about(said, lang, days):
+    s, e = span_said(said, lang, NOW)
+    assert (s.date().isoformat(), e.date().isoformat()) == days
+
+
+def test_a_moment_said():
+    when, has_time = moment_said("on tuesday at 10", "en-US", NOW)
+    assert when.isoformat()[:16] == "2026-12-08T10:00" and has_time
+    when, has_time = moment_said("på lørdag", "da-DK", NOW)
+    assert when.date().isoformat() == "2026-12-05" and not has_time
+    assert moment_said("whenever", "en-US", NOW) is None
+
+
+def test_found_by_what_it_is_called():
+    events = [{"title": "Tandlæge"}, {"title": "Emils fodbold"}, {"title": "Hent Sonia fra sport"}]
+    assert best_match("fodbold", events)["title"] == "Emils fodbold"
+    assert best_match("sonia fra sport", events)["title"] == "Hent Sonia fra sport"
+    assert best_match("tandlægen", events) is None or best_match("tandlægen", events)["title"] == "Tandlæge"
+    assert best_match("svømning", events) is None
+
+
+# ---- languages ---------------------------------------------------------------------------
+
+def test_every_language_has_the_same_files():
+    first = sorted(f.name for f in (PACKAGE / "locale" / LANGS[0]).iterdir())
+    assert len(LANGS) == 12
+    for lang in LANGS[1:]:
+        assert sorted(f.name for f in (PACKAGE / "locale" / lang).iterdir()) == first, lang
+
+
+def test_golden_utterances_are_for_this_skill():
+    for f in (ROOT / "test" / "end2end").glob("golden_utterances_*.jsonl"):
+        for line in f.read_text().splitlines():
+            if line.strip():
+                assert json.loads(line)["skill_id"] == SKILL_ID, f.name
+
+
+# ---- the skill with the calendar ---------------------------------------------------------
+
+@pytest.fixture
+def talk(tmp_path, monkeypatch):
+    from ovos_phal_plugin_calendar import CalendarPlugin, times
+    times.set_zone(CPH)
+    bus = FakeBus()
+    cal = CalendarPlugin(bus=bus, config={"data_dir": str(tmp_path), "lang": "en-us", "poll": 3600})
+    spoken = []
+    bus.on("speak", lambda m: spoken.append((Message.deserialize(m) if isinstance(m, str) else m).data))
+    skill = pkg.CalendarSkill(bus=bus, skill_id=SKILL_ID)
+    monkeypatch.setattr(skill, "_now", lambda: NOW)
+    answers = {"yesno": "yes"}
+    monkeypatch.setattr(skill, "ask_yesno", lambda *a, **k: answers["yesno"])
+
+    def say(handler, utterance="", **data):
+        spoken.clear()
+        getattr(skill, handler)(Message("intent", dict(data, utterance=utterance, lang="en-US")))
+        return [s["meta"]["dialog"] for s in spoken], [s["utterance"] for s in spoken]
+    say.bus, say.answers = bus, answers
+    yield say
+    skill.shutdown()
+    cal.shutdown()
+
+
+def test_put_in_and_asked_about(talk):
+    dialogs, said = talk("handle_add", "put dentist in the calendar on tuesday at 10",
+                         what="dentist", when="on tuesday at 10")
+    assert dialogs == ["added"] and "Dentist" in said[0] and "ten" in said[0].lower()
+    talk("handle_add", "put football in the calendar tomorrow", what="football", when="tomorrow")
+    dialogs, said = talk("handle_agenda", "what are we doing tomorrow")
+    assert dialogs == ["day_events"] and "Football" in said[0] and "tomorrow" in said[0]
+    dialogs, said = talk("handle_agenda", "what is happening next week")
+    assert dialogs == ["day_events"] and "Dentist" in said[0] and "Tuesday" in said[0]
+    assert talk("handle_agenda", "what are we doing today")[0] == ["nothing_day"]
+    dialogs, said = talk("handle_next", "when is the dentist", what="the dentist")
+    assert dialogs == ["next_at"] and "Tuesday" in said[0]
+
+
+def test_cancelled_only_when_said_yes(talk):
+    talk("handle_add", "put dentist in the calendar on tuesday at 10", what="dentist", when="on tuesday at 10")
+    talk.answers["yesno"] = "no"
+    assert talk("handle_remove", "cancel the dentist", what="the dentist")[0] == ["kept"]
+    talk.answers["yesno"] = "yes"
+    assert talk("handle_remove", "cancel the dentist", what="the dentist")[0] == ["removed"]
+    assert talk("handle_next", "when is the dentist", what="the dentist")[0] == ["not_found"]
+
+
+def test_a_day_without_a_time_is_all_day(talk):
+    dialogs, said = talk("handle_add", "put grandma's birthday in the calendar on saturday",
+                         what="grandma's birthday", when="on saturday")
+    assert dialogs == ["added_all_day"]
+    got = talk.bus.wait_for_response(Message("ovos.calendar.events.get", {"start": "2026-12-05", "end": "2026-12-06"}),
+                                     "ovos.calendar.events.get.response", 2).data["events"]
+    assert got[0]["all_day"] and got[0]["start"] == "2026-12-05"
+
+
+def test_without_a_calendar_it_says_so():
+    bus = FakeBus()
+    spoken = []
+    bus.on("speak", lambda m: spoken.append((Message.deserialize(m) if isinstance(m, str) else m).data))
+    skill = pkg.CalendarSkill(bus=bus, skill_id=SKILL_ID)
+    pkg.TIMEOUT = 0.2
+    try:
+        skill.handle_agenda(Message("intent", {"lang": "en-US", "utterance": "what are we doing today"}))
+        assert spoken[-1]["meta"]["dialog"] == "no_calendar_here"
+    finally:
+        pkg.TIMEOUT = 5
+        skill.shutdown()

@@ -1,0 +1,5 @@
+{"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "zer egingo dugu gaur", "lang": "eu-ES", "intent_label": "agenda.intent"}
+{"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "zer dago gaur egutegian", "lang": "eu-ES", "intent_label": "agenda.intent"}
+{"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "jarri dentista egutegian asteartean", "lang": "eu-ES", "intent_label": "add.intent"}
+{"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "noiz da futbola", "lang": "eu-ES", "intent_label": "next.intent"}
+{"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "ezeztatu dentista", "lang": "eu-ES", "intent_label": "remove.intent"}

@@ -1,0 +1,5 @@
+{"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "o que a gente vai fazer hoje", "lang": "pt-BR", "intent_label": "agenda.intent"}
+{"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "o que eu tenho amanhã na agenda", "lang": "pt-BR", "intent_label": "agenda.intent"}
+{"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "coloca dentista na agenda na terça às 10", "lang": "pt-BR", "intent_label": "add.intent"}
+{"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "quando é o futebol", "lang": "pt-BR", "intent_label": "next.intent"}
+{"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "cancela o dentista", "lang": "pt-BR", "intent_label": "remove.intent"}
