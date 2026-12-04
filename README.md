@@ -1,4 +1,4 @@
-# Calendar
+# <img src='icon.png' card_color='#5C6BC0' width='50' height='50' style='vertical-align:bottom'/> Calendar
 
 The calendar by voice, for OpenVoiceOS – one answer from every calendar you
 have.

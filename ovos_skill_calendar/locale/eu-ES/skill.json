@@ -18,5 +18,6 @@
     "calendar",
     "productivity",
     "emkay"
-  ]
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-calendar/main/icon.png"
 }
