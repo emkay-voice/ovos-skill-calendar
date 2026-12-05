@@ -1,5 +1,8 @@
 # <img src='icon.png' card_color='#5C6BC0' width='50' height='50' style='vertical-align:bottom'/> Calendar
 
+> **Concept** – an idea being tried out: built, but not yet used day to day.
+> It may change a lot, or be dropped. Not in the Emkay store yet.
+
 The calendar by voice, for OpenVoiceOS – one answer from every calendar you
 have.
 
