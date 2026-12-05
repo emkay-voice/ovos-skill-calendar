@@ -1,0 +1,23 @@
+{
+  "skill_id": "ovos-skill-calendar.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-calendar",
+  "package_name": "ovos-skill-calendar",
+  "pip_spec": "ovos-skill-calendar",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Kalender",
+  "description": "Din kalender och familjens med rösten: vad ska vi göra i dag, sätt in en tid, när är det, ställ in det. Ett svar från alla dina kalendrar.",
+  "examples": [
+    "Vad ska vi göra i dag?",
+    "Vad ska vi göra i helgen?",
+    "Sätt tandläkaren i kalendern på tisdag klockan 10",
+    "När är fotbollen?",
+    "Ställ in tandläkaren"
+  ],
+  "tags": [
+    "calendar",
+    "productivity",
+    "emkay"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-calendar/main/icon.png"
+}

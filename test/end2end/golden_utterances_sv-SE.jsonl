@@ -1,0 +1,5 @@
+{"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "vad ska vi göra i dag", "lang": "sv-SE", "intent_label": "agenda.intent", "machine_generated": true, "needs_manual": true}
+{"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "vad står det i kalendern i morgon", "lang": "sv-SE", "intent_label": "agenda.intent", "machine_generated": true, "needs_manual": true}
+{"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "sätt tandläkaren i kalendern på tisdag klockan 10", "lang": "sv-SE", "intent_label": "add.intent", "machine_generated": true, "needs_manual": true}
+{"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "när är fotbollen", "lang": "sv-SE", "intent_label": "next.intent", "machine_generated": true, "needs_manual": true}
+{"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "ställ in tandläkaren", "lang": "sv-SE", "intent_label": "remove.intent", "machine_generated": true, "needs_manual": true}
