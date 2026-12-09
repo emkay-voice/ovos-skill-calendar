@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-skill-calendar"
-version = "0.1.1"
+version = "0.1.2"
 description = "The calendar by voice: what are we doing today or this weekend, put an appointment in, when is it, cancel it - one answer from yours, the family's and any calendar address"
 readme = "README.md"
 license = {text = "Apache-2.0"}
