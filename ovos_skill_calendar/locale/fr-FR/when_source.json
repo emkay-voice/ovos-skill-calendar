@@ -1,0 +1,46 @@
+{
+ "before": [
+  "avant"
+ ],
+ "offsets": {
+  "la veille au soir": {
+   "days": -1,
+   "time": "19:00"
+  },
+  "le soir": {
+   "days": -1,
+   "time": "19:00"
+  },
+  "la veille": {
+   "days": -1,
+   "time": "18:00"
+  },
+  "le jour": {
+   "days": -1,
+   "time": "18:00"
+  },
+  "le matin": {
+   "days": -1,
+   "time": "07:00"
+  }
+ },
+ "starts": [
+  "{what} commence",
+  "{what} débute"
+ ],
+ "stop": [
+  "le",
+  "la",
+  "les",
+  "est",
+  "sont",
+  "ramassé",
+  "ramassées",
+  "collecte",
+  "notre",
+  "mon",
+  "son",
+  "sa"
+ ],
+ "said": "{day}: {events}"
+}

@@ -38,6 +38,19 @@ Portuguese (Portugal and Brazil), Catalan, Galician and Basque.
 Made for [Emkay](https://github.com/emkay-voice/emkay), meant for any
 OpenVoiceOS.
 
+## Rules that hang on the calendar
+
+With [ovos-skill-when](https://github.com/emkay-voice/ovos-skill-when), the calendar can start things:
+
+```
+"the evening before the bins are collected, tell me"        -> "Tomorrow: paper and cardboard and plastic."
+"the day before the bins are collected at 5 pm, say it"
+"an hour before Emil's football, remind him to pack his bag"
+"the evening before Emil has PE, remind him of his gym clothes"
+```
+
+This skill reads that part of the sentence, finds it among the coming events – in a title, a person, or a calendar's title ("the bins" → the bin calendar) – and works out the time from the real events, so the reminder moves when the collection moves. Schedules are events too, so school weeks and shift rosters come with it. A plan said for every day (*"every day at 5 pm tell me what's on tomorrow"*) stays quiet on an empty day. The words are each language's `when_source.json`.
+
 ## Questions and ideas
 
 Ask, share an idea or show what you made in [Smart home](https://github.com/orgs/emkay-voice/discussions/categories/smart-home) in Emkay's discussions – reading needs no account. Something that doesn't work goes in this repo's [issues](https://github.com/emkay-voice/ovos-skill-calendar/issues).

@@ -1,0 +1,36 @@
+{
+ "before": [
+  "prima di",
+  "prima del",
+  "prima della"
+ ],
+ "offsets": {
+  "la sera": {
+   "days": -1,
+   "time": "19:00"
+  },
+  "il giorno": {
+   "days": -1,
+   "time": "18:00"
+  },
+  "la mattina": {
+   "days": -1,
+   "time": "07:00"
+  }
+ },
+ "starts": [
+  "{what} inizia",
+  "{what} comincia"
+ ],
+ "stop": [
+  "il",
+  "la",
+  "le",
+  "raccolta",
+  "ritirano",
+  "nostro",
+  "mio",
+  "suo"
+ ],
+ "said": "{day}: {events}"
+}

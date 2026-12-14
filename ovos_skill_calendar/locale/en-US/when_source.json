@@ -1,0 +1,42 @@
+{
+ "before": [
+  "before"
+ ],
+ "offsets": {
+  "the evening": {
+   "days": -1,
+   "time": "19:00"
+  },
+  "the night": {
+   "days": -1,
+   "time": "19:00"
+  },
+  "the day": {
+   "days": -1,
+   "time": "18:00"
+  },
+  "the morning": {
+   "days": -1,
+   "time": "07:00"
+  }
+ },
+ "starts": [
+  "{what} starts",
+  "{what} begins"
+ ],
+ "stop": [
+  "the",
+  "is",
+  "are",
+  "collected",
+  "picked",
+  "has",
+  "have",
+  "our",
+  "my",
+  "there",
+  "his",
+  "her"
+ ],
+ "said": "{day}: {events}"
+}
