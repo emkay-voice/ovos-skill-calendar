@@ -1,0 +1,37 @@
+{
+ "before": [
+  "vor",
+  "bevor"
+ ],
+ "offsets": {
+  "am abend": {
+   "days": -1,
+   "time": "19:00"
+  },
+  "am tag": {
+   "days": -1,
+   "time": "18:00"
+  },
+  "am morgen": {
+   "days": -1,
+   "time": "07:00"
+  }
+ },
+ "starts": [
+  "{what} beginnt",
+  "{what} anfängt"
+ ],
+ "stop": [
+  "der",
+  "die",
+  "das",
+  "abgeholt",
+  "wird",
+  "hat",
+  "unser",
+  "mein",
+  "sein",
+  "ihr"
+ ],
+ "said": "{day}: {events}"
+}

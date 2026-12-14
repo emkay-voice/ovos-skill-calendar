@@ -1,0 +1,39 @@
+{
+ "before": [
+  "abans de",
+  "abans del"
+ ],
+ "offsets": {
+  "el vespre": {
+   "days": -1,
+   "time": "19:00"
+  },
+  "la nit": {
+   "days": -1,
+   "time": "19:00"
+  },
+  "el dia": {
+   "days": -1,
+   "time": "18:00"
+  },
+  "el matí": {
+   "days": -1,
+   "time": "07:00"
+  }
+ },
+ "starts": [
+  "{what} comença"
+ ],
+ "stop": [
+  "el",
+  "la",
+  "els",
+  "les",
+  "recullen",
+  "recollida",
+  "nostre",
+  "meu",
+  "seu"
+ ],
+ "said": "{day}: {events}"
+}

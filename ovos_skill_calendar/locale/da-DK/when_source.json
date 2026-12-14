@@ -1,0 +1,38 @@
+{
+ "before": [
+  "før",
+  "inden"
+ ],
+ "offsets": {
+  "aftenen": {
+   "days": -1,
+   "time": "19:00"
+  },
+  "dagen": {
+   "days": -1,
+   "time": "18:00"
+  },
+  "morgenen": {
+   "days": -1,
+   "time": "07:00"
+  }
+ },
+ "starts": [
+  "{what} starter",
+  "{what} begynder"
+ ],
+ "stop": [
+  "hentes",
+  "bliver",
+  "har",
+  "der",
+  "skal",
+  "vores",
+  "min",
+  "mit",
+  "hans",
+  "hendes",
+  "til"
+ ],
+ "said": "{day}: {events}"
+}

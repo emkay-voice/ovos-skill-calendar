@@ -6,6 +6,11 @@ answer from every calendar - yours, the family's lent by the house, a
 school's address, what alerts holds. The calendars themselves are
 ovos-PHAL-plugin-calendar's (``ovos.calendar.*``); this skill only speaks.
 What rings - alarms, timers, reminders - stays ovos-skill-alerts'.
+
+It is also the source for rules said to ovos-skill-when that hang on the
+calendar - "the evening before the bins are collected, tell me", "an hour
+before Emil's football, remind him to pack his bag" (source.py) - and stays
+quiet when a plan said for every day finds an empty day.
 """
 from __future__ import annotations
 
@@ -17,6 +22,7 @@ from ovos_bus_client.message import Message
 from ovos_workshop.decorators import intent_handler
 from ovos_workshop.skills import OVOSSkill
 
+from . import source
 from .when import best_match, by_day, day_start, moment_said, span_said
 
 TIMEOUT = 5
@@ -24,6 +30,17 @@ LOOK_AHEAD_DAYS = 366
 
 
 class CalendarSkill(OVOSSkill):
+
+    def initialize(self):
+        # a source for rules said to ovos-skill-when
+        self.watched: dict[str, dict] = {}
+        for msg_type, handler in (("trigger.parse", self.handle_when_trigger),
+                                  ("watch", self.handle_when_watch),
+                                  ("unwatch", self.handle_when_unwatch),
+                                  ("prepare", self.handle_when_prepare)):
+            self.add_event("ovos.when." + msg_type, handler)
+        self.add_event("ovos.calendar.changed", self.handle_calendar_changed)
+        self.bus.emit(Message("ovos.when.source.ready", {"source": source.SOURCE}))
 
     # ---- the contract -----------------------------------------------------------------
     def _ask(self, message: Message, msg_type: str, data: dict) -> Optional[dict]:
@@ -96,6 +113,8 @@ class CalendarSkill(OVOSSkill):
         if events is None:
             return
         if not events:
+            if ((message.context or {}).get("ovos_when") or {}).get("quiet_if_empty"):
+                return          # a plan for every day: nothing to say on an empty one
             if end - start <= timedelta(days=1):
                 return self.speak_dialog("nothing_day", {"day": self._day(start.date(), message)})
             return self.speak_dialog("nothing_span")
@@ -174,3 +193,99 @@ class CalendarSkill(OVOSSkill):
             return self.speak_dialog("read_only" if code == "read_only" else "calendar_trouble",
                                      {"title": ev["title"]})
         self.speak_dialog("removed", {"title": ev["title"]})
+
+    # ---- a source for rules (ovos-skill-when) ----------------------------------------------
+    def _events_quietly(self, start: datetime, end: datetime, message: Optional[Message] = None) -> Optional[list]:
+        msg = Message("ovos.calendar.events.get", {"start": start.isoformat(), "end": end.isoformat()})
+        if message is not None:
+            msg = message.forward("ovos.calendar.events.get", msg.data)
+        reply = self.bus.wait_for_response(msg, "ovos.calendar.events.get.response", 2)
+        if reply is None or reply.data.get("ok") is False:
+            return None
+        return reply.data.get("events", [])
+
+    def handle_when_trigger(self, message: Message):
+        """'the evening before the bins are collected', 'an hour before Emil's football'."""
+        lang = message.data.get("lang") or self.lang
+        words = source.phrases(lang)
+        now = self._now()
+        events = None
+        for i, text in enumerate(message.data.get("candidates") or []):
+            trigger = source.read(text, words, lang, now)
+            if trigger is None:
+                continue
+            if events is None:
+                events = self._events_quietly(now, now + source.AHEAD, message) or []
+            if not source.matching(events, trigger["what"]):
+                continue
+            trigger["lang"] = lang          # the sentence is said in the language the rule was made in
+            self.bus.emit(message.reply("ovos.when.trigger.parse.response", {
+                "token": message.data.get("token"), "source": source.SOURCE, "index": i,
+                "trigger": trigger, "describe": text}))
+
+    def handle_when_watch(self, message: Message):
+        if message.data.get("source") != source.SOURCE or not message.data.get("rule_id"):
+            return
+        rule_id = message.data["rule_id"]
+        self.watched[rule_id] = {"trigger": dict(message.data.get("trigger") or {}),
+                                 "lang": (message.data.get("trigger") or {}).get("lang") or self.lang}
+        self._plan_next(rule_id)
+
+    def handle_when_unwatch(self, message: Message):
+        if message.data.get("source") == source.SOURCE:
+            rule_id = message.data.get("rule_id")
+            self.cancel_scheduled_event(f"when-{rule_id}")
+            self.watched.pop(rule_id, None)
+
+    def handle_calendar_changed(self, message: Message):
+        for rule_id in list(self.watched):
+            self._plan_next(rule_id)
+
+    def _plan_next(self, rule_id: str, after: Optional[datetime] = None):
+        watch = self.watched.get(rule_id)
+        if watch is None:
+            return
+        self.cancel_scheduled_event(f"when-{rule_id}")
+        now = after or self._now()
+        events = self._events_quietly(now - timedelta(days=1), now + source.AHEAD)
+        if not events:
+            return
+        found = source.next_firing(events, watch["trigger"], now)
+        if found is None:
+            return
+        when, about = found
+        watch["about"] = about
+        self.schedule_event(self._when_fire, when, data={"rule_id": rule_id, "at": when.isoformat()},
+                            name=f"when-{rule_id}")
+
+    def _when_fire(self, message: Message):
+        rule_id = message.data.get("rule_id")
+        watch = self.watched.get(rule_id)
+        if watch is None:
+            return
+        about = watch.get("about") or []
+        said = self._said(about, watch.get("lang") or self.lang)
+        self.bus.emit(Message("ovos.when.triggered", {"rule_id": rule_id, "say": said}))
+        at = datetime.fromisoformat(message.data.get("at")) if message.data.get("at") else self._now()
+        self._plan_next(rule_id, after=at + timedelta(minutes=1))
+
+    def _said(self, events: list[dict], lang: str) -> str:
+        """'Tomorrow: paper and cardboard' – the events, said this skill's way."""
+        if not events:
+            return ""
+        speaking = Message("speak", {"lang": lang})
+        d = date.fromisoformat(events[0]["start"][:10])
+        line = source.phrases(lang).get("said", "{day}: {events}")
+        text = line.format(day=self._day(d, speaking), events=self._join([self._one(e, speaking) for e in events]))
+        return text[:1].upper() + text[1:] + ("" if text.endswith(".") else ".")
+
+    def handle_when_prepare(self, message: Message):
+        """A plan said for every day ('every day at 5 pm tell me what's on
+        tomorrow') is quiet on an empty day."""
+        if message.data.get("skill_id") != self.skill_id:
+            return
+        answer = {"token": message.data.get("token")}
+        kept = (message.data.get("message") or {}).get("type") or ""
+        if message.data.get("kind") == "repeat" and kept.endswith("agenda.intent"):
+            answer["quiet_if_empty"] = True
+        self.bus.emit(message.reply("ovos.when.prepare.response", answer))

@@ -90,7 +90,7 @@ def talk(tmp_path, monkeypatch):
         spoken.clear()
         getattr(skill, handler)(Message("intent", dict(data, utterance=utterance, lang="en-US")))
         return [s["meta"]["dialog"] for s in spoken], [s["utterance"] for s in spoken]
-    say.bus, say.answers = bus, answers
+    say.bus, say.answers, say.skill = bus, answers, skill
     yield say
     skill.shutdown()
     cal.shutdown()
