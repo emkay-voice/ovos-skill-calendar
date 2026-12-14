@@ -36,5 +36,9 @@
   "mi",
   "su"
  ],
- "said": "{day}: {events}"
+ "said": "{day}: {events}",
+ "examples": [
+  "la noche antes de la recogida de basura",
+  "una hora antes de que empiece el fútbol"
+ ]
 }

@@ -32,5 +32,9 @@
   "hans",
   "hennes"
  ],
- "said": "{day}: {events}"
+ "said": "{day}: {events}",
+ "examples": [
+  "kvällen före sophämtningen",
+  "en timme innan fotbollen börjar"
+ ]
 }

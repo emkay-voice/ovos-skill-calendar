@@ -37,7 +37,8 @@ class CalendarSkill(OVOSSkill):
         for msg_type, handler in (("trigger.parse", self.handle_when_trigger),
                                   ("watch", self.handle_when_watch),
                                   ("unwatch", self.handle_when_unwatch),
-                                  ("prepare", self.handle_when_prepare)):
+                                  ("prepare", self.handle_when_prepare),
+                                  ("sources.describe", self.handle_when_describe)):
             self.add_event("ovos.when." + msg_type, handler)
         self.add_event("ovos.calendar.changed", self.handle_calendar_changed)
         self.bus.emit(Message("ovos.when.source.ready", {"source": source.SOURCE}))
@@ -230,6 +231,13 @@ class CalendarSkill(OVOSSkill):
         self.watched[rule_id] = {"trigger": dict(message.data.get("trigger") or {}),
                                  "lang": (message.data.get("trigger") or {}).get("lang") or self.lang}
         self._plan_next(rule_id)
+
+    def handle_when_describe(self, message: Message):
+        """'What can you keep an eye on?' – a few examples in the user's language."""
+        examples = source.phrases(message.data.get("lang") or self.lang).get("examples") or []
+        if examples:
+            self.bus.emit(message.reply("ovos.when.sources.describe.response", {
+                "token": message.data.get("token"), "source": source.SOURCE, "examples": examples}))
 
     def handle_when_unwatch(self, message: Message):
         if message.data.get("source") == source.SOURCE:

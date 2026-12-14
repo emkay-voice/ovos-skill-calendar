@@ -98,3 +98,10 @@ def test_a_daily_plan_is_prepared_quiet(talk):
         "token": "p", "skill_id": "ovos-skill-calendar.emkay-voice", "kind": "repeat",
         "message": {"type": "ovos-skill-calendar.emkay-voice:agenda.intent", "data": {}}}))
     assert got == [{"token": "p", "quiet_if_empty": True}]
+
+
+def test_the_calendar_introduces_itself(talk):
+    got = []
+    talk.bus.on("ovos.when.sources.describe.response", lambda m: got.append(m.data))
+    talk.bus.emit(Message("ovos.when.sources.describe", {"token": "d", "lang": "da-DK"}))
+    assert got and got[-1]["source"] == source.SOURCE and got[-1]["examples"][0] == "aftenen før skraldet hentes"

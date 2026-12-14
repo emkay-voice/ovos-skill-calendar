@@ -42,5 +42,9 @@
   "son",
   "sa"
  ],
- "said": "{day}: {events}"
+ "said": "{day}: {events}",
+ "examples": [
+  "la veille au soir du ramassage des poubelles",
+  "une heure avant le début du foot"
+ ]
 }

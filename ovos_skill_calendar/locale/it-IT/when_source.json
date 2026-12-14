@@ -32,5 +32,9 @@
   "mio",
   "suo"
  ],
- "said": "{day}: {events}"
+ "said": "{day}: {events}",
+ "examples": [
+  "la sera prima della raccolta dei rifiuti",
+  "un'ora prima che inizi il calcio"
+ ]
 }

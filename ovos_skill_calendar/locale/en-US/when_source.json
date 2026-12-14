@@ -38,5 +38,9 @@
   "his",
   "her"
  ],
- "said": "{day}: {events}"
+ "said": "{day}: {events}",
+ "examples": [
+  "the evening before the bins are collected",
+  "an hour before football starts"
+ ]
 }
