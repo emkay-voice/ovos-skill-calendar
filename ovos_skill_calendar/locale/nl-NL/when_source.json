@@ -32,5 +32,9 @@
   "zijn",
   "haar"
  ],
- "said": "{day}: {events}"
+ "said": "{day}: {events}",
+ "examples": [
+  "de avond voordat het afval wordt opgehaald",
+  "een uur voordat voetbal begint"
+ ]
 }

@@ -34,5 +34,9 @@
   "hendes",
   "til"
  ],
- "said": "{day}: {events}"
+ "said": "{day}: {events}",
+ "examples": [
+  "aftenen før skraldet hentes",
+  "en time før fodbold starter"
+ ]
 }

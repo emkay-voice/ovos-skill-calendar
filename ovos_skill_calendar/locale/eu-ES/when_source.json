@@ -27,5 +27,9 @@
   "nire",
   "bere"
  ],
- "said": "{day}: {events}"
+ "said": "{day}: {events}",
+ "examples": [
+  "zaborra jaso aurreko arratsaldean",
+  "futbola hasi baino ordubete lehenago"
+ ]
 }

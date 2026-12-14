@@ -58,6 +58,26 @@ TEXTS = {
                ["{what} hasten denean"], ["da", "dira", "gure", "nire", "bere"]),
 }
 
+# what "what can you keep an eye on?" says for the calendar (ovos.when.sources.describe)
+EXAMPLES = {
+    "en-US": ["the evening before the bins are collected", "an hour before football starts"],
+    "da-DK": ["aftenen før skraldet hentes", "en time før fodbold starter"],
+    "sv-SE": ["kvällen före sophämtningen", "en timme innan fotbollen börjar"],
+    "nb-NO": ["kvelden før søppeltømmingen", "en time før fotballen starter"],
+    "de-DE": ["am Abend vor der Müllabfuhr", "eine Stunde bevor Fußball beginnt"],
+    "nl-NL": ["de avond voordat het afval wordt opgehaald", "een uur voordat voetbal begint"],
+    "fr-FR": ["la veille au soir du ramassage des poubelles", "une heure avant le début du foot"],
+    "es-ES": ["la noche antes de la recogida de basura", "una hora antes de que empiece el fútbol"],
+    "ca-ES": ["la nit abans de la recollida d'escombraries", "una hora abans que comenci el futbol"],
+    "gl-ES": ["a noite antes da recollida do lixo", "unha hora antes de que comece o fútbol"],
+    "pt-PT": ["na noite antes da recolha do lixo", "uma hora antes de começar o futebol"],
+    "pt-BR": ["na noite antes da coleta de lixo", "uma hora antes de começar o futebol"],
+    "it-IT": ["la sera prima della raccolta dei rifiuti", "un'ora prima che inizi il calcio"],
+    "eu-ES": ["zaborra jaso aurreko arratsaldean", "futbola hasi baino ordubete lehenago"],
+}
+for _lang, _examples in EXAMPLES.items():
+    TEXTS[_lang]["examples"] = _examples
+
 if __name__ == "__main__":
     for lang, texts in TEXTS.items():
         folder = ROOT / lang

@@ -33,5 +33,9 @@
   "sein",
   "ihr"
  ],
- "said": "{day}: {events}"
+ "said": "{day}: {events}",
+ "examples": [
+  "am Abend vor der Müllabfuhr",
+  "eine Stunde bevor Fußball beginnt"
+ ]
 }
