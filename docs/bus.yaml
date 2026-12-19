@@ -1,0 +1,39 @@
+# The bus messages this repo sends and hears – read by the Emkay technical manual
+# (emkay.ai/technical-manual), format: github.com/emkay-voice/design/blob/main/guide/bus.md
+
+emits:
+  ovos.calendar.events.get:
+    when: asks the calendar for the events between two times – also as a source for Planlagt's rules
+    data: '{end, start}'
+  ovos.when.prepare.response:
+    when: A plan said for every day ('every day at 5 pm tell me what's on tomorrow') is quiet on an empty day
+  ovos.when.source.ready:
+    when: at start – tells Planlagt (ovos-skill-when) it is a source of events, so it hears again what to watch
+    data: '{source}'
+  ovos.when.sources.describe.response:
+    when: '''What can you keep an eye on?'' – a few examples in the user''s language'
+    data: '{examples, source, token}'
+  ovos.when.trigger.parse.response:
+    when: '''the evening before the bins are collected'', ''an hour before Emil''s football'''
+    data: '{describe, index, source, token, trigger}'
+  ovos.when.triggered:
+    when: something a rule waits for happened – tells Planlagt
+    data: '{rule_id, say}'
+  speak:
+    when: '''Tomorrow: paper and cardboard'' – the events, said this skill''s way'
+    data: '{lang}'
+listens:
+  ovos.calendar.changed:
+    does: plans the next reminder again when the calendar changed
+  ovos.calendar.events.get.response:
+    does: the answer to ovos.calendar.events.get, which it asked
+  ovos.when.prepare:
+    does: prepares a calendar command for a plan of Planlagt's
+  ovos.when.sources.describe:
+    does: answers with what it can watch, with examples the way a user would say them
+  ovos.when.trigger.parse:
+    does: reads the "when …" part of a rule, when it is about what this source watches
+  ovos.when.unwatch:
+    does: stops watching for a rule's trigger
+  ovos.when.watch:
+    does: starts watching for a rule's trigger
