@@ -2,6 +2,10 @@
 # (emkay.ai/technical-manual), format: github.com/emkay-voice/design/blob/main/guide/bus.md
 
 emits:
+  ovos.calendar.event.add:
+    when: adds an event that was said
+  ovos.calendar.event.remove:
+    when: removes an event that was said
   ovos.calendar.events.get:
     when: asks the calendar for the events between two times – also as a source for Planlagt's rules
     data: '{end, start}'
@@ -25,6 +29,10 @@ emits:
 listens:
   ovos.calendar.changed:
     does: plans the next reminder again when the calendar changed
+  ovos.calendar.event.add.response:
+    does: the answer to ovos.calendar.event.add, which it asked
+  ovos.calendar.event.remove.response:
+    does: the answer to ovos.calendar.event.remove, which it asked
   ovos.calendar.events.get.response:
     does: the answer to ovos.calendar.events.get, which it asked
   ovos.when.prepare:
