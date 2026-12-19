@@ -6,21 +6,21 @@ emits:
     when: asks the calendar for the events between two times – also as a source for Planlagt's rules
     data: '{end, start}'
   ovos.when.prepare.response:
-    when: A plan said for every day ('every day at 5 pm tell me what's on tomorrow') is quiet on an empty day
+    when: answers Planlagt with a prepared calendar command
   ovos.when.source.ready:
     when: at start – tells Planlagt (ovos-skill-when) it is a source of events, so it hears again what to watch
     data: '{source}'
   ovos.when.sources.describe.response:
-    when: '''What can you keep an eye on?'' – a few examples in the user''s language'
+    when: answers what the calendar can watch, with examples
     data: '{examples, source, token}'
   ovos.when.trigger.parse.response:
-    when: '''the evening before the bins are collected'', ''an hour before Emil''s football'''
+    when: reads a calendar trigger ("the evening before the bins are collected")
     data: '{describe, index, source, token, trigger}'
   ovos.when.triggered:
     when: something a rule waits for happened – tells Planlagt
     data: '{rule_id, say}'
   speak:
-    when: '''Tomorrow: paper and cardboard'' – the events, said this skill''s way'
+    when: says the events, the calendar skill's way
     data: '{lang}'
 listens:
   ovos.calendar.changed:
