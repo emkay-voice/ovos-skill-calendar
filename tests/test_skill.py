@@ -140,3 +140,26 @@ def test_without_a_calendar_it_says_so():
     finally:
         pkg.TIMEOUT = 5
         skill.shutdown()
+
+
+# ---- what is the clock's ------------------------------------------------------------------
+
+@pytest.mark.parametrize("lang,clock,ours", [
+    ("en-US", ["what time is it", "what day is it", "what day is today", "what time is it in paris"],
+     ["what time is the dentist", "what day is football", "what time is italian class"]),
+    ("da-DK", ["hvad tid er det", "hvilken dag er det", "hvilken dag er det i dag"], ["hvad tid er tandlægen", "hvilken dag er fodbold"]),
+    ("nb-NO", ["hva tid er det", "hvilken dag er det"], ["hva tid er tannlegen"]),
+    ("sv-SE", ["vilken tid är det", "vilken dag är det"], ["vilken tid är fotbollen"]),
+    ("nl-NL", ["hoe laat is het", "welke dag is het"], ["hoe laat is voetbal"]),
+])
+def test_what_time_is_it_is_not_for_the_calendar(lang, clock, ours):
+    """next.intent says "what time is {what}": without next.blacklist it took "what time is it" from the clock."""
+    padatious = pytest.importorskip("ovos_padatious")
+    lines = {k: (PACKAGE / "locale" / lang / f"next.{k}").read_text().splitlines() for k in ("intent", "blacklist")}
+    box = padatious.IntentContainer(None)
+    box.add_intent("next", lines["intent"], blacklisted_words=lines["blacklist"])
+    box.train()
+    for said in clock:
+        assert not [m for m in box.calc_intents(said) if m.conf > 0], said
+    for said in ours:
+        assert box.calc_intent(said).conf > 0.9, said
