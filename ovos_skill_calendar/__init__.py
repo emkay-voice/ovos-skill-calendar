@@ -166,7 +166,8 @@ class CalendarSkill(OVOSSkill):
             self.speak_dialog("not_found", {"what": what})
         return found
 
-    @intent_handler("next.intent")
+    # "when is {what}" also fits the sunset and my next alarm: those words make it another skill's
+    @intent_handler("next.intent", voc_blacklist=["alarms", "sky"])
     def handle_next(self, message: Message):
         ev = self._find(message)
         if ev is None:
@@ -177,7 +178,7 @@ class CalendarSkill(OVOSSkill):
             return self.speak_dialog("next_all_day", {"title": ev["title"], "day": day})
         self.speak_dialog("next_at", {"title": ev["title"], "day": day, "time": self._time(start, message)})
 
-    @intent_handler("remove.intent")
+    @intent_handler("remove.intent", voc_blacklist=["alarms"])
     def handle_remove(self, message: Message):
         ev = self._find(message)
         if ev is None:
