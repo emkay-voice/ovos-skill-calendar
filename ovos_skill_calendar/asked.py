@@ -4,8 +4,8 @@ common query, together with every other skill, and only when the calendar has it
 
 Each language's ``asked.json`` holds the forms, those that do name the calendar ("when is … in the calendar") and small words
 that name nothing ("the", "next"). ``shared.voc`` holds how the forms begin and keeps ``next.intent`` away from them: Padatious
-takes "when is …" for "when do we have …" now and then. Where common query doesn't take such a question in a language, both
-are empty and the form is in ``next.intent``.
+takes "when is …" for "when do we have …" now and then. Where common query doesn't take such a question in a language,
+``asked.json`` is empty, there is no ``shared.voc``, and the form is in ``next.intent``.
 """
 from __future__ import annotations
 

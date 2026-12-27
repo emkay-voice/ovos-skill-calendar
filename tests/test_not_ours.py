@@ -38,6 +38,8 @@ OTHERS = {
 
 
 def lines(lang, name):
+    if name == "shared.voc" and not (ROOT / lang / name).exists():      # common query doesn't take "when is …" there: see asked.py
+        return []
     return [x.strip() for x in (ROOT / lang / name).read_text(encoding="utf-8").splitlines() if x.strip()]
 
 

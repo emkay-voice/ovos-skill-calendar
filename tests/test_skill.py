@@ -63,7 +63,9 @@ def test_found_by_what_it_is_called():
 def test_every_language_has_the_same_files():
     first = sorted(f.name for f in (PACKAGE / "locale" / LANGS[0]).iterdir())
     for lang in LANGS[1:]:
-        assert sorted(f.name for f in (PACKAGE / "locale" / lang).iterdir()) == first, lang
+        # these four keep "when is …" themselves, so they have nothing to share: see asked.py
+        here = [f for f in first if f != "shared.voc" or lang not in ("gl-ES", "nb-NO", "pt-BR", "sv-SE")]
+        assert sorted(f.name for f in (PACKAGE / "locale" / lang).iterdir()) == here, lang
 
 
 def test_golden_utterances_are_for_this_skill():
