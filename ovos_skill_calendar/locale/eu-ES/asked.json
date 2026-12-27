@@ -1,0 +1,19 @@
+{
+ "asked": [
+  "noiz da {what}",
+  "noiz da berriro {what}",
+  "noiz da hurrengo {what}",
+  "zein egunetan da {what}",
+  "zer ordutan da {what}"
+ ],
+ "named": [
+  "noiz da {what} egutegian",
+  "noiz da {what} hitzordua"
+ ],
+ "small": [
+  "bat",
+  "hurrengo",
+  "nire",
+  "gure"
+ ]
+}

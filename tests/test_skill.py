@@ -112,6 +112,28 @@ def test_put_in_and_asked_about(talk):
     assert dialogs == ["next_at"] and "Tuesday" in said[0]
 
 
+def test_asked_without_saying_calendar(talk):
+    """Through common query, as the pipeline asks: an answer when it is in the calendar, else none."""
+    def ask(phrase):
+        got = []
+        def heard(m):
+            got.append((Message.deserialize(m) if isinstance(m, str) else m).data)
+        talk.bus.on("question:query.response", heard)
+        talk.bus.emit(Message("question:query", {"phrase": phrase, "lang": "en-US"}, {"lang": "en-US"}))
+        talk.bus.remove("question:query.response", heard)
+        assert got[0]["searching"]
+        return got[-1]
+    talk("handle_add", "put dentist in the calendar on tuesday at 10", what="dentist", when="on tuesday at 10")
+    talk("handle_add", "put football in the calendar tomorrow", what="football", when="tomorrow")
+    dentist = ask("when is the dentist")
+    assert dentist["conf"] == 0.95 and "Tuesday" in dentist["answer"] and "ten" in dentist["answer"].lower()
+    assert "tomorrow" in ask("When is football?")["answer"]
+    missing = ask("when is the swimming in the calendar")
+    assert missing["conf"] == 0.6 and "swimming" in missing["answer"]
+    for others in ("when is barnaby", "when is the football final", "when is the sunset", "who is football"):
+        assert ask(others)["searching"] is False, others
+
+
 def test_cancelled_only_when_said_yes(talk):
     talk("handle_add", "put dentist in the calendar on tuesday at 10", what="dentist", when="on tuesday at 10")
     talk.answers["yesno"] = "no"

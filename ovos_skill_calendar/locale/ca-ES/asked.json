@@ -1,0 +1,32 @@
+{
+ "asked": [
+  "quan és {what}",
+  "quan torna a ser {what}",
+  "quan és el pròxim {what}",
+  "quan és la pròxima {what}",
+  "quin dia és {what}",
+  "a quina hora és {what}"
+ ],
+ "named": [
+  "quan és {what} al calendari",
+  "quan és la cita {what}"
+ ],
+ "small": [
+  "el",
+  "la",
+  "els",
+  "les",
+  "l",
+  "un",
+  "una",
+  "de",
+  "del",
+  "d",
+  "pròxim",
+  "pròxima",
+  "meu",
+  "meva",
+  "nostre",
+  "nostra"
+ ]
+}

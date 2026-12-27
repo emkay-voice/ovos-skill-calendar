@@ -6,7 +6,7 @@ have.
 - *"What are we doing today?"* – *"…tomorrow / this weekend / on Saturday / next week?"*
 - *"Put the dentist in the calendar on Tuesday at 10"* (without a time of day,
   it is all day)
-- *"When is football?"*
+- *"When do we have football?"* – or just *"When is football?"*
 - *"Cancel the dentist"* (it asks first)
 
 ```
@@ -37,6 +37,16 @@ Portuguese (Portugal and Brazil), Catalan, Galician and Basque.
 
 Made for [Emkay](https://github.com/emkay-voice/emkay), meant for any
 OpenVoiceOS.
+
+## Questions it shares
+
+"When is football?" doesn't say it is about the calendar: it could be a match on television, and "when is Christmas?" a
+holiday. So the skill only takes a sentence that asks for ours, like "when do we have …" or "find … in the calendar". "When is …" it
+answers through OpenVoiceOS' common query, together with every other skill, and only when the calendar has it. The forms are each
+language's `asked.json`, and `shared.voc` is how they begin.
+
+Common query doesn't take "when is …" in Swedish, Norwegian, Galician and Brazilian Portuguese yet, so there the skill still answers it
+itself. The same goes for "what time is …" in most languages.
 
 ## Rules that hang on the calendar
 

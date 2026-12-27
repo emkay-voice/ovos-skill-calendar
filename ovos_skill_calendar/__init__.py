@@ -18,14 +18,16 @@ from datetime import date, datetime, timedelta
 from typing import Optional
 
 import ovos_date_parser as dp
-from ovos_bus_client.message import Message
-from ovos_workshop.decorators import intent_handler
+from ovos_bus_client.message import Message, dig_for_message
+from ovos_workshop.decorators import common_query, intent_handler
 from ovos_workshop.skills import OVOSSkill
 
-from . import source
+from . import asked, source
 from .when import best_match, by_day, day_start, moment_said, span_said
 
 TIMEOUT = 5
+#: other skills are waiting to answer too, and common query waits a second for each (seconds)
+QUICK = 0.8
 LOOK_AHEAD_DAYS = 366
 
 
@@ -154,29 +156,50 @@ class CalendarSkill(OVOSSkill):
         else:
             self.speak_dialog("added_all_day", data)
 
+    def _upcoming(self, events: list) -> list:
+        since = self._now() - timedelta(hours=1)
+        return [e for e in events if e.get("all_day") or datetime.fromisoformat(e["start"]) >= since]
+
     def _find(self, message: Message) -> Optional[dict]:
         what = message.data.get("what") or ""
         now = self._now()
         events = self._events(message, day_start(now), day_start(now) + timedelta(days=LOOK_AHEAD_DAYS))
         if events is None:
             return None
-        upcoming = [e for e in events if e.get("all_day") or datetime.fromisoformat(e["start"]) >= now - timedelta(hours=1)]
-        found = best_match(what, upcoming)
+        found = best_match(what, self._upcoming(events))
         if found is None:
             self.speak_dialog("not_found", {"what": what})
         return found
 
-    # "when is {what}" also fits the sunset and my next alarm: those words make it another skill's
-    @intent_handler("next.intent", voc_blacklist=["alarms", "sky"])
+    def _when(self, ev: dict, message: Message) -> tuple[str, dict]:
+        """The dialog that says when an event is, and what it needs."""
+        data = {"title": ev["title"], "day": self._day(date.fromisoformat(ev["start"][:10]), message)}
+        if ev.get("all_day") or "T" not in ev["start"]:
+            return "next_all_day", data
+        return "next_at", {**data, "time": self._time(datetime.fromisoformat(ev["start"]), message)}
+
+    # "what time is {what}" also fits the sunset and my next alarm: those words make it another skill's.
+    # "when is {what}" may be anybody's: answer_when shares it
+    @intent_handler("next.intent", voc_blacklist=["alarms", "sky", "shared"])
     def handle_next(self, message: Message):
         ev = self._find(message)
-        if ev is None:
-            return
-        start = datetime.fromisoformat(ev["start"]) if "T" in ev["start"] else None
-        day = self._day(date.fromisoformat(ev["start"][:10]), message)
-        if ev.get("all_day") or start is None:
-            return self.speak_dialog("next_all_day", {"title": ev["title"], "day": day})
-        self.speak_dialog("next_at", {"title": ev["title"], "day": day, "time": self._time(start, message)})
+        if ev is not None:
+            self.speak_dialog(*self._when(ev, message))
+
+    @common_query()
+    def answer_when(self, phrase: str, lang: str):
+        """"When is football?": nobody said calendar, so only when it is in there, and quickly."""
+        look_for, named = asked.what(phrase, asked.words(lang))
+        if not look_for or any(self.voc_match(phrase, voc, lang) for voc in ("alarms", "sky")):
+            return None
+        now, message = self._now(), dig_for_message() or Message("question:query")
+        events = self._events_quietly(day_start(now), day_start(now) + timedelta(days=LOOK_AHEAD_DAYS), message, QUICK)
+        ev, sure = asked.surest(look_for, self._upcoming(events or []))
+        if ev is not None:
+            return self._render(*self._when(ev, message)), sure
+        if named and events is not None:
+            return self._render("not_found", {"what": asked.heard(phrase, look_for)}), 0.6
+        return None
 
     @intent_handler("remove.intent", voc_blacklist=["alarms"])
     def handle_remove(self, message: Message):
@@ -197,11 +220,12 @@ class CalendarSkill(OVOSSkill):
         self.speak_dialog("removed", {"title": ev["title"]})
 
     # ---- a source for rules (ovos-skill-when) ----------------------------------------------
-    def _events_quietly(self, start: datetime, end: datetime, message: Optional[Message] = None) -> Optional[list]:
+    def _events_quietly(self, start: datetime, end: datetime, message: Optional[Message] = None,
+                        timeout: float = 2) -> Optional[list]:
         msg = Message("ovos.calendar.events.get", {"start": start.isoformat(), "end": end.isoformat()})
         if message is not None:
             msg = message.forward("ovos.calendar.events.get", msg.data)
-        reply = self.bus.wait_for_response(msg, "ovos.calendar.events.get.response", 2)
+        reply = self.bus.wait_for_response(msg, "ovos.calendar.events.get.response", timeout)
         if reply is None or reply.data.get("ok") is False:
             return None
         return reply.data.get("events", [])

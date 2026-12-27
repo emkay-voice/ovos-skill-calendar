@@ -1,0 +1,30 @@
+{
+ "asked": [
+  "wann ist {what}",
+  "wann ist wieder {what}",
+  "wann ist das nächste {what}",
+  "wann ist der nächste {what}",
+  "wann ist die nächste {what}"
+ ],
+ "named": [
+  "wann ist {what} im kalender",
+  "wann ist der termin {what}"
+ ],
+ "small": [
+  "der",
+  "die",
+  "das",
+  "dem",
+  "den",
+  "ein",
+  "eine",
+  "einen",
+  "nächste",
+  "nächster",
+  "nächstes",
+  "mein",
+  "meine",
+  "unser",
+  "unsere"
+ ]
+}

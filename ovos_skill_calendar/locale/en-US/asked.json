@@ -1,0 +1,20 @@
+{
+ "asked": [
+  "when is {what}",
+  "when is {what} next",
+  "when is the next {what}",
+  "what day is {what}"
+ ],
+ "named": [
+  "when is {what} in the calendar",
+  "what day is {what} in the calendar"
+ ],
+ "small": [
+  "the",
+  "a",
+  "an",
+  "next",
+  "my",
+  "our"
+ ]
+}

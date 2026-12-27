@@ -1,0 +1,20 @@
+{
+ "asked": [
+  "wanneer is {what}",
+  "wanneer is de volgende {what}",
+  "welke dag is {what}"
+ ],
+ "named": [
+  "wanneer is {what} in de agenda",
+  "wanneer is de afspraak {what}"
+ ],
+ "small": [
+  "de",
+  "het",
+  "een",
+  "volgende",
+  "mijn",
+  "onze",
+  "ons"
+ ]
+}

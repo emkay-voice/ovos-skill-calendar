@@ -1,0 +1,31 @@
+{
+ "asked": [
+  "quando é {what}",
+  "quando é {what} outra vez",
+  "quando é o próximo {what}",
+  "quando é a próxima {what}",
+  "que dia é {what}",
+  "a que horas é {what}"
+ ],
+ "named": [
+  "quando é {what} no calendário",
+  "quando é a marcação {what}"
+ ],
+ "small": [
+  "o",
+  "a",
+  "os",
+  "as",
+  "um",
+  "uma",
+  "de",
+  "do",
+  "da",
+  "próximo",
+  "próxima",
+  "meu",
+  "minha",
+  "nosso",
+  "nossa"
+ ]
+}

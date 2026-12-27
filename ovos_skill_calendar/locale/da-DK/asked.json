@@ -1,0 +1,28 @@
+{
+ "asked": [
+  "hvornår er {what}",
+  "hvornår er der {what}",
+  "hvornår er der {what} igen",
+  "hvornår er næste {what}",
+  "hvornår er den næste {what}",
+  "hvornår skal {what}",
+  "hvilken dag er {what}"
+ ],
+ "named": [
+  "hvornår er {what} i kalenderen",
+  "hvilken dag er {what} i kalenderen"
+ ],
+ "small": [
+  "en",
+  "et",
+  "den",
+  "det",
+  "de",
+  "der",
+  "næste",
+  "min",
+  "mit",
+  "mine",
+  "vores"
+ ]
+}

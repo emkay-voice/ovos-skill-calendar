@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-skill-calendar"
-version = "0.1.6"
+version = "0.1.7"
 description = "The calendar by voice: what are we doing today or this weekend, put an appointment in, when is it, cancel it - one answer from yours, the family's and any calendar address"
 readme = "README.md"
 license = {text = "Apache-2.0"}
@@ -21,12 +21,12 @@ classifiers = [
 ]
 # the calendars themselves: ovos-PHAL-plugin-calendar, here or lent by the house
 dependencies = [
-    "ovos-workshop>=0.0.15,<10.0.0",
+    "ovos-workshop>=8.0.0,<10.0.0",
     "ovos-date-parser",
 ]
 
 [project.optional-dependencies]
-test = ["pytest", "ovos-bus-client"]
+test = ["pytest", "ovos-bus-client", "ovos-common-query-pipeline-plugin"]
 
 [project.urls]
 Homepage = "https://github.com/emkay-voice/ovos-skill-calendar"
