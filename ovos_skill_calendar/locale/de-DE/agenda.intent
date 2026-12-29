@@ -1,13 +1,15 @@
 was machen wir heute
 was machen wir morgen
 was machen wir am wochenende
-was machen wir am samstag
 was steht im kalender
 was steht heute im kalender
 was steht morgen in meinem kalender
-was ist nächste woche los
 habe ich heute etwas
-haben wir am freitag etwas
 was ist heute los
-was steht diese woche im kalender
 was haben wir am wochenende geplant
+was steht morgen im kalender
+was machen wir (am montag|am dienstag|am mittwoch|am donnerstag|am freitag|am samstag|am sonntag|diese woche|nächste woche)
+was steht (am montag|am dienstag|am mittwoch|am donnerstag|am freitag|am samstag|am sonntag|diese woche|nächste woche) im kalender
+haben wir (am montag|am dienstag|am mittwoch|am donnerstag|am freitag|am samstag|am sonntag|diese woche|nächste woche) etwas
+was ist (am montag|am dienstag|am mittwoch|am donnerstag|am freitag|am samstag|am sonntag|diese woche|nächste woche) los
+was steht (diesen monat|nächsten monat) im kalender

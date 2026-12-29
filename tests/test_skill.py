@@ -36,6 +36,14 @@ NOW = datetime(2026, 12, 4, 19, 0, tzinfo=CPH)
     ("hvad skal vi i morgen", "da-DK", ("2026-12-05", "2026-12-06")),
     ("hvad skal vi i næste uge", "da-DK", ("2026-12-07", "2026-12-14")),
     ("was machen wir am wochenende", "de-DE", ("2026-12-05", "2026-12-07")),
+    ("what are we doing on monday", "en-US", ("2026-12-07", "2026-12-08")),
+    # what has begun is asked about from today
+    ("what is in the calendar this week", "en-US", ("2026-12-04", "2026-12-06")),
+    ("hvad står der i kalenderen i denne uge", "da-DK", ("2026-12-04", "2026-12-07")),
+    ("hvad står der i kalenderen i denne måned", "da-DK", ("2026-12-04", "2027-01-01")),
+    ("vad står det i kalendern den här veckan", "sv-SE", ("2026-12-04", "2026-12-07")),
+    ("zer dago egutegian aste honetan", "eu-ES", ("2026-12-04", "2026-12-07")),
+    ("zer dago egutegian hilabete honetan", "eu-ES", ("2026-12-04", "2027-01-01")),
 ])
 def test_the_days_asked_about(said, lang, days):
     s, e = span_said(said, lang, NOW)
@@ -189,3 +197,22 @@ def test_what_time_is_it_is_not_for_the_calendar(lang, clock, ours):
         assert not [m for m in box.calc_intents(said) if m.conf > 0], said
     for said in ours:
         assert box.calc_intent(said).conf > 0.9, said
+
+
+# ---- the weekdays --------------------------------------------------------------------------
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_every_golden_sentence_is_understood(lang):
+    """All of the skill's intents trained together. Only a few weekdays were in the sentences once, and the rest
+    weren't understood."""
+    padatious = pytest.importorskip("ovos_padatious")
+    box = padatious.IntentContainer(None)
+    for f in (PACKAGE / "locale" / lang).glob("*.intent"):
+        words = f.with_suffix(".blacklist")
+        box.add_intent(f.name, f.read_text().splitlines(),
+                       blacklisted_words=words.read_text().splitlines() if words.exists() else [])
+    box.train()
+    for line in (ROOT / "test" / "end2end" / f"golden_utterances_{lang}.jsonl").read_text().splitlines():
+        want = json.loads(line)
+        got = box.calc_intent(want["utterance"])
+        assert (got.name, got.conf > 0.9) == (want["intent_label"], True), (want["utterance"], got)

@@ -3,3 +3,7 @@
 {"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "sett tannlegen i kalenderen på tirsdag klokka 10", "lang": "nb-NO", "intent_label": "add.intent", "machine_generated": true, "needs_manual": true}
 {"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "når er fotball", "lang": "nb-NO", "intent_label": "next.intent", "machine_generated": true, "needs_manual": true}
 {"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "avlys tannlegen", "lang": "nb-NO", "intent_label": "remove.intent", "machine_generated": true, "needs_manual": true}
+{"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "hva skal vi på tirsdag", "lang": "nb-NO", "intent_label": "agenda.intent"}
+{"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "hva står det i kalenderen på mandag", "lang": "nb-NO", "intent_label": "agenda.intent"}
+{"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "hva skal vi neste uke", "lang": "nb-NO", "intent_label": "agenda.intent"}
+{"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "hva står det i kalenderen neste uke", "lang": "nb-NO", "intent_label": "agenda.intent"}

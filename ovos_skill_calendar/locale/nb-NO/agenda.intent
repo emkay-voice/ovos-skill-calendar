@@ -1,13 +1,15 @@
 hva skal vi i dag
 hva skal vi i morgen
 hva skal vi i helgen
-hva skal vi på lørdag
 hva står det i kalenderen
 hva står det i kalenderen i dag
 hva står det i kalenderen min i morgen
-hva skjer neste uke
 har jeg noe i dag
-har vi noe på fredag
 hva skjer i dag
-hva står det i kalenderen denne uka
 hva har vi planlagt i helgen
+hva står det i kalenderen i morgen
+hva skal vi (på mandag|på tirsdag|på onsdag|på torsdag|på fredag|på lørdag|på søndag|denne uka|neste uke)
+hva står det i kalenderen (på mandag|på tirsdag|på onsdag|på torsdag|på fredag|på lørdag|på søndag|denne uka|neste uke)
+har vi noe (på mandag|på tirsdag|på onsdag|på torsdag|på fredag|på lørdag|på søndag|denne uka|neste uke)
+hva skjer (på mandag|på tirsdag|på onsdag|på torsdag|på fredag|på lørdag|på søndag|denne uka|neste uke)
+hva står det i kalenderen (denne måneden|neste måned)
