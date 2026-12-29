@@ -192,7 +192,7 @@ class CalendarSkill(OVOSSkill):
         look_for, named = asked.what(phrase, asked.words(lang))
         if not look_for or any(self.voc_match(phrase, voc, lang) for voc in ("alarms", "sky")):
             return None
-        now, message = self._now(), dig_for_message() or Message("question:query")
+        now, message = self._now(), dig_for_message() or Message("", {"lang": lang})
         events = self._events_quietly(day_start(now), day_start(now) + timedelta(days=LOOK_AHEAD_DAYS), message, QUICK)
         ev, sure = asked.surest(look_for, self._upcoming(events or []))
         if ev is not None:
