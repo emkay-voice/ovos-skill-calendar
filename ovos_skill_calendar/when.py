@@ -18,8 +18,20 @@ def day_start(d) -> datetime:
     return datetime.combine(d, time(0), tzinfo=tz)
 
 
+#: "this week" and "this month" in words ovos-date-parser doesn't read yet -> the same in words it does
+READ_AS = {
+    "sv": {"den här veckan": "denna vecka", "den här månaden": "denna månad"},
+    "eu": {"aste honetan": "aste honetako", "hilabete honetan": "hilabete honetako"},
+}
+
+
 def span_said(text: str, lang: str, now: datetime) -> Optional[tuple[datetime, datetime]]:
-    """The days a sentence asks about: "today", "this weekend", "next week", "on Saturday"."""
+    """The days a sentence asks about: "today", "this weekend", "next week", "on Saturday".
+
+    A span that has begun is asked about from today: "this week" on a Saturday is what is left of it."""
+    text = text.casefold()
+    for said, read in READ_AS.get(lang[:2].lower(), {}).items():
+        text = text.replace(said, read)
     try:
         found = dp.extract_timespan(text, lang=lang, anchor=now)
     except Exception:
@@ -28,6 +40,9 @@ def span_said(text: str, lang: str, now: datetime) -> Optional[tuple[datetime, d
         span = getattr(found, "span", found)
         try:
             s, e = _aware(span.start, now), _aware(span.end, now)
+            today = day_start(now)
+            if s < today < e:
+                s = today
             if e > s:
                 return s, e
         except Exception:

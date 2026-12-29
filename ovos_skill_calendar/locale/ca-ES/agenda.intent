@@ -1,13 +1,14 @@
 què fem avui
 què fem demà
 què fem aquest cap de setmana
-què fem dissabte
 què hi ha al calendari
 què hi ha avui al calendari
 què tinc demà al calendari
-què passa la setmana que ve
 tinc alguna cosa avui
-tenim alguna cosa divendres
 què hi ha avui
-què hi ha al calendari aquesta setmana
 què tenim previst aquest cap de setmana
+què fem (dilluns|dimarts|dimecres|dijous|divendres|dissabte|diumenge|aquesta setmana|la setmana que ve)
+què hi ha al calendari (dilluns|dimarts|dimecres|dijous|divendres|dissabte|diumenge|aquesta setmana|la setmana que ve)
+tenim alguna cosa (dilluns|dimarts|dimecres|dijous|divendres|dissabte|diumenge|aquesta setmana|la setmana que ve)
+què passa (dilluns|dimarts|dimecres|dijous|divendres|dissabte|diumenge|aquesta setmana|la setmana que ve)
+què hi ha al calendari (aquest mes|el mes que ve)

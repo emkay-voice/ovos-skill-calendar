@@ -1,15 +1,17 @@
 what are we doing today
 what are we doing tomorrow
 what are we doing this weekend
-what are we doing on saturday
 what is in the calendar
 what is in the calendar today
 what's in my calendar tomorrow
-what is happening next week
 do i have anything today
-do we have anything on friday
 what's on today
-what's on the calendar this week
 what do we have planned this weekend
 what is in the calendar tomorrow
 what's in the calendar tomorrow
+what are we doing (on monday|on tuesday|on wednesday|on thursday|on friday|on saturday|on sunday|this week|next week)
+what is in the calendar (on monday|on tuesday|on wednesday|on thursday|on friday|on saturday|on sunday|this week|next week)
+what's on the calendar (on monday|on tuesday|on wednesday|on thursday|on friday|on saturday|on sunday|this week|next week)
+do we have anything (on monday|on tuesday|on wednesday|on thursday|on friday|on saturday|on sunday|this week|next week)
+what is happening (on monday|on tuesday|on wednesday|on thursday|on friday|on saturday|on sunday|this week|next week)
+what is in the calendar (this month|next month)

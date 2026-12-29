@@ -3,3 +3,7 @@
 {"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "pon dentista en el calendario el martes a las 10", "lang": "es-ES", "intent_label": "add.intent"}
 {"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "cuándo tenemos fútbol", "lang": "es-ES", "intent_label": "next.intent"}
 {"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "cancela el dentista", "lang": "es-ES", "intent_label": "remove.intent"}
+{"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "qué hacemos el martes", "lang": "es-ES", "intent_label": "agenda.intent"}
+{"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "qué hay en el calendario el lunes", "lang": "es-ES", "intent_label": "agenda.intent"}
+{"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "qué hacemos la semana que viene", "lang": "es-ES", "intent_label": "agenda.intent"}
+{"skill_id": "ovos-skill-calendar.emkay-voice", "utterance": "qué hay en el calendario la semana que viene", "lang": "es-ES", "intent_label": "agenda.intent"}
